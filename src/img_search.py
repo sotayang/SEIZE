@@ -57,12 +57,15 @@ for ans in tqdm(annotations):
     image_position = [(i * image_size[0], 0) for i in range(num_images)]
 
     for img, pos in zip(images, image_position):
-        img = img.resize(image_size, Image.ANTIALIAS)
+        img = img.resize(image_size, Image.LANCZOS)
         image.paste(img, pos)
 
     text_lines = ['relative_caption: ' + rel_cap, 'shared_concept: ' + shared_concept, 'gpt-3.5_shared: ' + gpt_35_turbo_none, 'blip2_caption: ' + blip2_caption, 'gpt-3.5: ' + gpt_35_turbo]
-    font_path = '/sda/home/qianshengsheng/yifei/workspace/SSL-Backdoor/poison-generation/fonts/FreeMonoBold.ttf' 
-    font = ImageFont.truetype(font_path, 20)
+    font_path = os.environ.get('SEIZE_FONT_PATH')
+    try:
+        font = ImageFont.truetype(font_path, 20) if font_path else ImageFont.load_default()
+    except OSError:
+        font = ImageFont.load_default()
     text_position = (10, 405)
     line_spacing = 30
     for line in text_lines:
