@@ -1,5 +1,5 @@
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '3'
+os.environ.setdefault('CUDA_VISIBLE_DEVICES', '0')
 import json
 from pathlib import Path
 import torch

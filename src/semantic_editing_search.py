@@ -1,5 +1,5 @@
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '1'
+os.environ.setdefault('CUDA_VISIBLE_DEVICES', '0')
 
 import json
 from args import args_define
@@ -269,7 +269,7 @@ def circo_generate_test_submission_file(dataset_path: str, clip_model_name: str,
         json.dump(queryid_to_retrieved_images, file, sort_keys=True)
 
 
-def circo_generate_test_predictions(clip_model: CLIP, relative_test_dataset: CIRCODataset, use_momentum_strategy=False) -> [torch.Tensor, List[List[str]]]:
+def circo_generate_test_predictions(clip_model: CLIP, relative_test_dataset: CIRCODataset, use_momentum_strategy=False) -> Tuple[torch.Tensor, List[List[str]]]:
     """
     Generate the test prediction features for the CIRCO dataset given the pseudo tokens
     """
