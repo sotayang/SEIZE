@@ -111,7 +111,7 @@ We harness a pre-trained captioning model to generate diverse captions for the r
 Run the following command to generate diverse captions:
 
 ```sh
-python src/multi_caption generator_{circo/cirr/fashioniq}.py
+python src/multi_caption_generator_{circo,cirr,fashioniq}.py
 ```
 
 ### 2. LLM-based Editing Reasoner
