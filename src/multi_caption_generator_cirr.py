@@ -1,5 +1,5 @@
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '3'
+os.environ.setdefault('CUDA_VISIBLE_DEVICES', '0')
 
 import json
 from pathlib import Path
@@ -51,8 +51,6 @@ for ans in tqdm(annotations):
         ans["multi_caption_{}".format(BLIP2_MODEL)] = caption
     else:
         ans["blip2_caption_{}".format(BLIP2_MODEL)] = caption[0]
-    # with open("CIRCO/annotations/blip2_caption_t5.json", "a") as f:
-    #     f.write(json.dumps(ans, indent=4) + '\n')
 
-with open("CIRCO/annotations/{}".format(output_json), "w") as f:
+with open(dataset_path / 'cirr' / 'captions' / output_json, "w") as f:
     f.write(json.dumps(annotations, indent=4))
