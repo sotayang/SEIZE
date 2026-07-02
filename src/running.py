@@ -35,21 +35,18 @@ else:
     )
 # model = model.float()
 
-while 1:
-    for ans in tqdm(annotations):
-        ref_img_id = ans["reference_img_id"]
-        rel_cap = ans["relative_caption"]
+for ans in tqdm(annotations):
+    ref_img_id = ans["reference_img_id"]
+    rel_cap = ans["relative_caption"]
 
-        reference_img_id = str(ref_img_id)
-        reference_img_path = img_paths[img_ids_indexes_map[reference_img_id]]
-        
-        raw_image = Image.open(reference_img_path).convert('RGB')
-        image = vis_processors["eval"](raw_image).unsqueeze(0).to(device)
-        caption = model.generate({"image": image})
-        # print(caption)
+    reference_img_id = str(ref_img_id)
+    reference_img_path = img_paths[img_ids_indexes_map[reference_img_id]]
 
-        # raw_image.save('aaa.png')
+    raw_image = Image.open(reference_img_path).convert('RGB')
+    image = vis_processors["eval"](raw_image).unsqueeze(0).to(device)
+    caption = model.generate({"image": image})
 
-        ans["blip2_caption_{}".format(BLIP2_MODEL)] = caption[0]
-        # with open("CIRCO/annotations/blip2_caption_t5.json", "a") as f:
-        #     f.write(json.dumps(ans, indent=4) + '\n')
+    ans["blip2_caption_{}".format(BLIP2_MODEL)] = caption[0]
+
+with open(dataset_path / 'annotations' / output_json, "w") as f:
+    f.write(json.dumps(annotations, indent=4))
